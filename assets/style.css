@@ -183,6 +183,12 @@ details p { margin: 0 0 8px; color: var(--ink-2); }
 /* ---------- Rechtsseiten ---------- */
 .page { padding-block: 44px 72px; }
 .page h1 { font-size: clamp(2rem, 4.5vw, 2.7rem); margin: 0 0 8px; font-weight: 900; line-height: 1.15; }
+/* Schmale Handys (2026-11-26): "Datenschutzerklärung" ist ein einziges Wort und war in voller Größe
+   breiter als der Bildschirm - die ganze Seite ließ sich seitlich schieben. Unter 400 px wird die
+   Überschrift deshalb etwas kleiner; passt ein Wort trotzdem nicht, wird es getrennt statt überzustehen. */
+@media (max-width: 400px) {
+  .page h1 { font-size: clamp(1.5rem, 8vw, 2rem); hyphens: auto; overflow-wrap: break-word; }
+}
 .page h2 { font-size: 1.45rem; margin: 36px 0 8px; }
 .page h3 { margin-top: 22px; }
 .page p, .page li { color: #2f3453; }
@@ -198,6 +204,13 @@ details p { margin: 0 0 8px; color: var(--ink-2); }
 table.lic { border-collapse: collapse; width: 100%; font-size: 0.96rem; }
 table.lic th, table.lic td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 table.lic th { color: var(--ink-2); }
+/* Schmale Bildschirme (2026-11-26): Die Tabelle war auf Handys ein paar Bildpunkte breiter als die Seite,
+   dadurch ließ sich die ganze Seite seitlich schieben. Jetzt: engere Zellen und Silbentrennung; reicht
+   das auf sehr schmalen Geräten nicht, lässt sich nur die Tabelle schieben, nie die Seite. */
+@media (max-width: 480px) {
+  table.lic { display: block; overflow-x: auto; font-size: 0.92rem; }
+  table.lic th, table.lic td { padding: 8px 6px; hyphens: auto; }
+}
 
 /* ---------- Fuß ---------- */
 .site-foot { background: var(--night); color: #cfd3f2; padding-block: 36px; }
@@ -212,10 +225,10 @@ table.lic th { color: var(--ink-2); }
 [hidden] { display: none !important; }
 .wform { display: grid; gap: 8px; max-width: 34em; margin: 22px 0 8px; padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .wform label { font-weight: 800; margin-top: 6px; }
-.wform input[type="text"], .wform input[type="email"] {
+.wform input[type="text"], .wform input[type="email"], .wform select {
   font: inherit; padding: 12px 14px; border: 2px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); min-height: 48px; width: 100%;
 }
-.wform input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
+.wform input:focus-visible, .wform select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
 .wform .wform-lead { margin: 0 0 4px; color: var(--ink-2); }
 .wform button.button { border: 0; cursor: pointer; font: inherit; font-weight: 800; }
 .wdone { max-width: 34em; padding: 18px 22px; background: var(--green-soft); border: 1px solid #bfe2cf; border-radius: var(--radius); }
