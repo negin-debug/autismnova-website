@@ -326,3 +326,28 @@ table.lic th { color: var(--ink-2); }
   body { background: #fff; font-size: 11pt; }
   .draft-banner { border-color: #000; }
 }
+
+/* ---------- Zum Ausdrucken (2026-12-18) ----------
+   Kostenlose Übungsblätter als PDF (download/de, download/en). Je Heft eine Karte: erste Seite als
+   Vorschau (bei mehreren Seiten als kleiner Stapel), Text, Knopf und Seitenzahl. Auf schmalen
+   Handys rutscht der Knopf unter Bild und Text und wird so breit wie die Karte. */
+.print-list { display: grid; gap: 18px; max-width: 54em; }
+.print { display: grid; grid-template-columns: 150px 1fr; grid-template-rows: auto auto 1fr; grid-template-areas: "cover text" "cover desc" "cover get"; gap: 4px 26px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px 22px 22px; box-shadow: var(--shadow); }
+.print-cover { grid-area: cover; display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.print-cover.stapel { box-shadow: 5px 5px 0 -1px #fff, 5px 5px 0 0 var(--line), 10px 10px 0 -1px #fff, 10px 10px 0 0 var(--line); }
+.print-text { grid-area: text; }
+.print .tag { display: inline-block; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
+.print h2 { font-size: 1.35rem; margin: 2px 0 8px; color: var(--ink); text-wrap: balance; }
+.print .print-desc { grid-area: desc; margin: 0; color: var(--ink-2); }
+.print-get { grid-area: get; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 16px 0 0; }
+.print-get span { font-weight: 700; font-size: 0.95rem; color: var(--ink-2); }
+.print-more { max-width: 46em; }
+.print-app { max-width: 46em; color: #2f3453; }
+@media (max-width: 560px) {
+  .print { grid-template-columns: 84px 1fr; grid-template-rows: auto; grid-template-areas: "cover text" "desc desc" "get get"; gap: 4px 16px; padding: 18px; }
+  .print-text { align-self: center; }
+  .print .print-desc { margin-top: 12px; }
+  .print h2 { font-size: 1.18rem; }
+  .print-get .button { flex: 1 1 100%; text-align: center; }
+  .print-cover.stapel { box-shadow: 3px 3px 0 -1px #fff, 3px 3px 0 0 var(--line), 6px 6px 0 -1px #fff, 6px 6px 0 0 var(--line); }
+}
